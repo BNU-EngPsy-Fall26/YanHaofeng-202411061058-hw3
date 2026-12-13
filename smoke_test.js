@@ -11,7 +11,7 @@ const context = {
   window: {
     CONFIG: {
       LAB: 'https://example.invalid', PROJECT: 'WLY6SR', VERSION: 'dev',
-      TEMPERATURE: 0.3, MAX_TOKENS: 1200, KEEP_TURNS: 6
+      TEMPERATURE: 0.3, MAX_TOKENS: 1000, KEEP_TURNS: 6
     }
   },
   localStorage: {
@@ -76,6 +76,8 @@ assert.ok(context.window.buildSystemForQuery('d′是什么？').system.length <
 
   const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const evalHtml = fs.readFileSync(path.join(root, 'eval.html'), 'utf8');
+  const releaseConfig = fs.readFileSync(path.join(root, 'config.js'), 'utf8');
+  assert.ok(/VERSION:\s*'v2'/.test(releaseConfig), '最终发布配置应使用v2版本标签');
   assert.ok(index.includes('src="knowledge_cards.js"') && index.includes('src="progress.js"'));
   assert.ok(evalHtml.includes('retrieval: false'), '评估台必须显式关闭V2-Plus检索');
   assert.ok(!/sk-[A-Za-z0-9]{10,}/.test(fs.readFileSync(path.join(root, 'config.js'), 'utf8')), 'config.js不得包含API Key');
